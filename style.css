@@ -1,0 +1,495 @@
+/* ===========================================================
+   Нумерация. Многозначные числа — общие стили
+   =========================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --ink: #1f2440;
+  --ink-soft: #5b6280;
+  --line: #cdd6f0;
+  --blue: #4a6cf7;
+  --blue-dark: #3350d6;
+  --green: #16a34a;
+  --red: #dc2626;
+  --amber: #d97706;
+  --shadow: 0 10px 30px rgba(38, 50, 100, .10);
+  --shadow-hover: 0 16px 36px rgba(38, 50, 100, .18);
+}
+
+body.page {
+  margin: 0;
+  min-height: 100vh;
+  padding: 26px 16px 56px;
+  font-family: "Segoe UI", "PT Sans", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% 0%, #dbe6ff 0%, rgba(219, 230, 255, 0) 55%),
+    radial-gradient(circle at 92% 6%, #ffe1ef 0%, rgba(255, 225, 239, 0) 50%),
+    linear-gradient(180deg, #f2f6ff 0%, #f8f3ff 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Главная страница ---------- */
+
+.hero {
+  max-width: 1000px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.hero-kicker {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--blue);
+}
+
+.hero h1 {
+  margin: 0 0 10px;
+  font-size: 34px;
+  line-height: 1.2;
+}
+
+.hero-text {
+  margin: 0 auto;
+  max-width: 620px;
+  font-size: 17px;
+  color: var(--ink-soft);
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.game-card {
+  --accent: var(--blue);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 22px 20px;
+  background: #fff;
+  border-radius: 20px;
+  border-top: 6px solid var(--accent);
+  box-shadow: var(--shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.game-card:hover,
+.game-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.game-card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.game-icon {
+  font-size: 34px;
+  line-height: 1;
+}
+
+.game-card h2 {
+  margin: 4px 0 0;
+  font-size: 20px;
+}
+
+.game-card p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.game-go {
+  margin-top: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.card-blue   { --accent: #4a6cf7; }
+.card-violet { --accent: #8b5cf6; }
+.card-green  { --accent: #10b981; }
+.card-orange { --accent: #f59e0b; }
+
+.foot {
+  max-width: 1000px;
+  margin: 34px auto 0;
+  text-align: center;
+  font-size: 14px;
+  color: #7a83a6;
+}
+
+/* ---------- Страницы игр ---------- */
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.game-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  max-width: 720px;
+  margin: 0 auto 18px;
+}
+
+.game-head h1 {
+  margin: 0;
+  font-size: 23px;
+}
+
+.statline {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+
+.statline b {
+  color: var(--ink);
+}
+
+.progress {
+  height: 10px;
+  margin-bottom: 18px;
+  background: #e3e8f7;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4a6cf7, #8b5cf6);
+  transition: width .3s ease;
+}
+
+.card {
+  padding: 24px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.task-text {
+  margin: 0 0 14px;
+  font-size: 18px;
+}
+
+.sum {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 22px;
+  letter-spacing: .04em;
+  color: var(--blue-dark);
+}
+
+/* разряды в игре «Образование числа» */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 18px;
+}
+
+.chip {
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: #eef2ff;
+  color: #2b3a8c;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* число словами в играх «Запись» и «Чтение» */
+
+.words {
+  margin: 0 0 18px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #f4f6ff;
+  color: #22285a;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.digits {
+  margin: 0 0 18px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #f4f6ff;
+  color: #22285a;
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-align: center;
+  word-break: break-all;
+}
+
+/* поле ввода */
+
+.answer-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #fbfcff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.answer-input::placeholder {
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #9aa3c7;
+}
+
+.answer-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px rgba(74, 108, 247, .15);
+}
+
+/* варианты ответа */
+
+.options {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+
+.option {
+  padding: 14px 16px;
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  background: #fbfcff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 17px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+
+.option:hover {
+  border-color: var(--blue);
+  background: #f2f5ff;
+}
+
+.option.selected {
+  border-color: var(--blue);
+  background: #eaf0ff;
+  box-shadow: 0 0 0 3px rgba(74, 108, 247, .15);
+}
+
+/* сравнение чисел */
+
+.compare {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 4px 0 18px;
+}
+
+.num-big {
+  padding: 10px 18px;
+  border-radius: 14px;
+  background: #f4f6ff;
+  color: #22285a;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.op-slot {
+  min-width: 46px;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 800;
+  color: #9aa3c7;
+}
+
+.op-slot.filled {
+  color: var(--blue-dark);
+}
+
+.ops {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.op-btn {
+  width: 78px;
+  height: 64px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  background: #fbfcff;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 26px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+
+.op-btn:hover {
+  border-color: var(--blue);
+  background: #f2f5ff;
+}
+
+.op-btn.selected {
+  border-color: var(--blue);
+  background: #eaf0ff;
+  box-shadow: 0 0 0 3px rgba(74, 108, 247, .15);
+}
+
+/* отклик и кнопки */
+
+.feedback {
+  min-height: 26px;
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+
+.feedback.ok   { color: var(--green); }
+.feedback.bad  { color: var(--red); }
+.feedback.warn { color: var(--amber); }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+
+.btn[hidden] {
+  display: none;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #5b7bff, #4a6cf7);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(74, 108, 247, .35);
+}
+
+.btn-primary:hover {
+  background: var(--blue-dark);
+}
+
+.btn-next {
+  background: var(--green);
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(22, 163, 74, .3);
+}
+
+.btn-next:hover {
+  background: #128040;
+}
+
+.btn-ghost {
+  background: #fff;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.btn-ghost:hover {
+  border-color: var(--blue);
+}
+
+/* итоги */
+
+.result h2 {
+  margin: 0 0 6px;
+}
+
+.result-score {
+  margin: 0 0 10px;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--blue-dark);
+}
+
+.result p {
+  margin: 0 0 6px;
+}
+
+/* подсказка-правило */
+
+.hint {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #e4e8f6;
+  box-shadow: 0 6px 18px rgba(38, 50, 100, .06);
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.hint summary {
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.hint p {
+  margin: 8px 0 0;
+}
+
+/* ---------- Мелкие экраны ---------- */
+
+@media (max-width: 540px) {
+  .hero h1 { font-size: 26px; }
+  .card { padding: 18px; }
+  .num-big { font-size: 23px; }
+  .digits { font-size: 30px; }
+  .words { font-size: 19px; }
+  .answer-input { font-size: 22px; }
+  .op-btn { width: 68px; height: 58px; font-size: 23px; }
+  .game-head h1 { font-size: 20px; }
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сравнение многозначных чисел — Нумерация</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+</head>
+<body>
+    <!-- Шапка сайта (единая навигация) -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="logo" aria-label="На главную страницу">
+        <span class="logo__icon" aria-hidden="true">🔢</span>
+        <span class="logo__text">Многозначные числа</span>
+      </a>
+      <nav class="site-nav" aria-label="Разделы сайта">
+        <a href="index.html" class="site-nav__link">
+          <span class="site-nav__icon" aria-hidden="true">🏠</span>
+          <span class="site-nav__text">Главная</span>
+        </a>
+        <a href="obrazovanie.html" class="site-nav__link">
+          <span class="site-nav__icon" aria-hidden="true">🧩</span>
+          <span class="site-nav__text">Образование</span>
+        </a>
+        <a href="zapis.html" class="site-nav__link">
+          <span class="site-nav__icon" aria-hidden="true">✏️</span>
+          <span class="site-nav__text">Запись</span>
+        </a>
+        <a href="chtenie.html" class="site-nav__link">
+          <span class="site-nav__icon" aria-hidden="true">📖</span>
+          <span class="site-nav__text">Чтение</span>
+        </a>
+        <a href="sravnenie.html" class="site-nav__link site-nav__link--active" aria-current="page">
+          <span class="site-nav__icon" aria-hidden="true">⚖️</span>
+          <span class="site-nav__text">Сравнение</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+    <!-- Основное содержимое -->
+    <main class="main">
+        <div class="container">
+            <section class="game-intro">
+                <h1 class="game-title">⚖️ Сравнение многозначных чисел</h1>
+                <div class="rule">
+                    <p class="rule__title">Правило:</p>
+                    <p class="rule__text">Поставь знак <b>&gt;</b>, <b>&lt;</b> или <b>=</b>.</p>
+                    <p class="rule__hint">Подсказка: сначала сравни количество цифр. Если цифр поровну — сравнивай разряды слева направо, начиная с высшего.</p>
+                </div>
+            </section>
+
+            <!-- Игровое поле -->
+            <section class="game" id="game">
+                <!-- Панель статистики -->
+                <div class="game__stats">
+                    <div class="stat">
+                        <span class="stat__label">Задание</span>
+                        <span class="stat__value" id="question-number">1 / 10</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__label">Правильно</span>
+                        <span class="stat__value stat__value--good" id="score">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat__label">Ошибки</span>
+                        <span class="stat__value stat__value--bad" id="mistakes">0</span>
+                    </div>
+                </div>
+
+                <!-- Прогресс -->
+                <div class="progress">
+                    <div class="progress__bar" id="progress-bar"></div>
+                </div>
+
+                <!-- Карточка с заданием -->
+                <div class="game__card" id="game-card">
+                    <div class="compare">
+                        <div class="compare__number" id="number-left">0</div>
+                        <div class="compare__sign" id="sign-box">?</div>
+                        <div class="compare__number" id="number-right">0</div>
+                    </div>
+
+                    <div class="answers" id="answers">
+                        <button type="button" class="answer-btn" data-sign="&gt;" aria-label="Больше">&gt;</button>
+                        <button type="button" class="answer-btn" data-sign="&lt;" aria-label="Меньше">&lt;</button>
+                        <button type="button" class="answer-btn" data-sign="=" aria-label="Равно">=</button>
+                    </div>
+
+                    <div class="feedback" id="feedback" aria-live="polite"></div>
+
+                    <button type="button" class="btn btn--primary" id="next-btn" hidden>Дальше →</button>
+                </div>
+
+                <!-- Результат игры -->
+                <div class="game__result" id="result" hidden>
+                    <div class="result__emoji" id="result-emoji">🏆</div>
+                    <h2 class="result__title" id="result-title">Молодец!</h2>
+                    <p class="result__text" id="result-text"></p>
+                    <div class="result__buttons">
+                        <button type="button" class="btn btn--primary" id="restart-btn">Играть ещё раз</button>
+                        <a href="index.html" class="btn btn--secondary">К списку игр</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <p>Интерактивные игры по математике для 3–4 класса · Нумерация · Многозначные числа</p>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/sravnenie.js"></script>
+</body>
+</html>

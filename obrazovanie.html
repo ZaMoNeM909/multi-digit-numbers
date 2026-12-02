@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Образование многозначных чисел — игра</title>
+  <meta name="description" content="Интерактивная игра для 3–4 класса: образование многозначных чисел из разрядных единиц.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-game page-obrazovanie">
+
+  <!-- Единая шапка сайта (одинаковая на всех страницах) -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="logo" aria-label="На главную страницу">
+        <span class="logo__icon" aria-hidden="true">🔢</span>
+        <span class="logo__text">Многозначные числа</span>
+      </a>
+      <nav class="site-nav" aria-label="Разделы сайта">
+        <a href="index.html" class="site-nav__link">
+          <span class="site-nav__icon" aria-hidden="true">🏠</span>
+          <span class="site-nav__text">Главная</span>
+        </a>
+        <a href="obrazovanie.html" class="site-nav__link site-nav__link--active" aria-current="page">
+          <span class="site-nav__icon" aria-hidden="true">🧩</span>
+          <span class="site-nav__text">Образование</span>
+        </a>
+        <a href="zapis.html" class="site-nav__link">
+          <span class="site-nav__icon" aria-hidden="true">✏️</span>
+          <span class="site-nav__text">Запись</span>
+        </a>
+        <a href="chtenie.html" class="site-nav__link">
+          <span class="site-nav__icon" aria-hidden="true">📖</span>
+          <span class="site-nav__text">Чтение</span>
+        </a>
+        <a href="sravnenie.html" class="site-nav__link">
+          <span class="site-nav__icon" aria-hidden="true">⚖️</span>
+          <span class="site-nav__text">Сравнение</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <h1 class="page-title">Образование многозначных чисел</h1>
+
+    <!-- Правила игры -->
+    <section class="rules card" aria-labelledby="rules-title">
+      <h2 id="rules-title">Правила игры</h2>
+      <p>В игре <strong>10 раундов</strong>. Задания бывают двух видов и идут по очереди:</p>
+      <ol class="rules-list">
+        <li>
+          <strong>Собери число.</strong> Тебе показано число цифрами. Нажимай кнопки
+          <span class="kbd">+</span> и <span class="kbd">−</span> в таблице разрядов,
+          чтобы набрать нужное количество единиц каждого разряда.
+          Таблица сразу показывает, какое число у тебя получилось.
+          Когда всё готово, нажми «Проверить».
+        </li>
+        <li>
+          <strong>Найди число.</strong> Тебе показана сумма разрядных слагаемых,
+          например <em>300 000 + 40 000 + 7</em>. Выбери из четырёх вариантов
+          число, которое получится. Будь внимателен: среди ответов есть ловушки!
+        </li>
+      </ol>
+    </section>
+
+    <!-- Контейнер игры: содержимое создаётся скриптом js/obrazovanie.js -->
+    <section class="game card" aria-labelledby="game-title">
+      <h2 id="game-title" class="visually-hidden">Игра</h2>
+      <div id="game" class="game-container" aria-live="polite">
+        <noscript>
+          <p class="notice">Для игры нужно включить JavaScript в браузере.</p>
+        </noscript>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Нумерация. Многозначные числа · 3–4 класс</p>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/obrazovanie.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запись многозначных чисел — Нумерация</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Шапка сайта (единая навигация для всех страниц) -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="logo" aria-label="На главную страницу">
+        <span class="logo__icon" aria-hidden="true">🔢</span>
+        <span class="logo__text">Многозначные числа</span>
+      </a>
+      <nav class="site-nav" aria-label="Разделы сайта">
+        <a href="index.html" class="site-nav__link">
+          <span class="site-nav__icon" aria-hidden="true">🏠</span>
+          <span class="site-nav__text">Главная</span>
+        </a>
+        <a href="obrazovanie.html" class="site-nav__link">
+          <span class="site-nav__icon" aria-hidden="true">🧩</span>
+          <span class="site-nav__text">Образование</span>
+        </a>
+        <a href="zapis.html" class="site-nav__link site-nav__link--active" aria-current="page">
+          <span class="site-nav__icon" aria-hidden="true">✏️</span>
+          <span class="site-nav__text">Запись</span>
+        </a>
+        <a href="chtenie.html" class="site-nav__link">
+          <span class="site-nav__icon" aria-hidden="true">📖</span>
+          <span class="site-nav__text">Чтение</span>
+        </a>
+        <a href="sravnenie.html" class="site-nav__link">
+          <span class="site-nav__icon" aria-hidden="true">⚖️</span>
+          <span class="site-nav__text">Сравнение</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+    <!-- Основное содержимое -->
+    <main class="main">
+        <div class="container">
+            <section class="game">
+                <h1 class="game__title">✏️ Запись чисел</h1>
+
+                <!-- Правило игры -->
+                <div class="rule">
+                    <p class="rule__text">Прочитай число словами и запиши его цифрами.</p>
+                </div>
+
+                <!-- Панель счёта -->
+                <div class="score">
+                    <div class="score__item">Задание: <span id="question-number">1</span> из <span id="question-total">10</span></div>
+                    <div class="score__item">Правильно: <span id="score-correct">0</span></div>
+                    <div class="score__item">Ошибки: <span id="score-wrong">0</span></div>
+                </div>
+
+                <!-- Игровое поле -->
+                <div class="game__board" id="game-board">
+                    <div class="task">
+                        <p class="task__label">Число словами:</p>
+                        <p class="task__words" id="task-words"></p>
+                    </div>
+
+                    <div class="answer">
+                        <label for="answer-input" class="answer__label">Запиши цифрами:</label>
+                        <input type="text" id="answer-input" class="answer__input" inputmode="numeric" autocomplete="off" placeholder="Например: 25 304">
+                        <button type="button" id="check-btn" class="btn btn--primary">Проверить</button>
+                    </div>
+
+                    <div class="feedback" id="feedback" aria-live="polite"></div>
+
+                    <button type="button" id="next-btn" class="btn btn--secondary" hidden>Следующее задание ➜</button>
+                </div>
+
+                <!-- Итоги игры -->
+                <div class="result" id="result" hidden>
+                    <h2 class="result__title">🎉 Игра окончена!</h2>
+                    <p class="result__text" id="result-text"></p>
+                    <div class="result__buttons">
+                        <button type="button" id="restart-btn" class="btn btn--primary">Играть ещё раз</button>
+                        <a href="index.html" class="btn btn--secondary">На главную</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+        <div class="container">
+            <p>Интерактивные игры по математике для 3–4 класса · Нумерация · Многозначные числа</p>
+        </div>
+    </footer>
+
+    <script src="js/common.js"></script>
+    <script src="js/zapis.js"></script>
+</body>
+</html>

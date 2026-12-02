@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Чтение многозначных чисел — Нумерация</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a href="index.html" class="logo" aria-label="На главную страницу">
+        <span class="logo__icon" aria-hidden="true">🔢</span>
+        <span class="logo__text">Многозначные числа</span>
+      </a>
+      <nav class="site-nav" aria-label="Разделы сайта">
+        <a href="index.html" class="site-nav__link">
+          <span class="site-nav__icon" aria-hidden="true">🏠</span>
+          <span class="site-nav__text">Главная</span>
+        </a>
+        <a href="obrazovanie.html" class="site-nav__link">
+          <span class="site-nav__icon" aria-hidden="true">🧩</span>
+          <span class="site-nav__text">Образование</span>
+        </a>
+        <a href="zapis.html" class="site-nav__link">
+          <span class="site-nav__icon" aria-hidden="true">✏️</span>
+          <span class="site-nav__text">Запись</span>
+        </a>
+        <a href="chtenie.html" class="site-nav__link site-nav__link--active" aria-current="page">
+          <span class="site-nav__icon" aria-hidden="true">📖</span>
+          <span class="site-nav__text">Чтение</span>
+        </a>
+        <a href="sravnenie.html" class="site-nav__link">
+          <span class="site-nav__icon" aria-hidden="true">⚖️</span>
+          <span class="site-nav__text">Сравнение</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="game">
+    <div class="page-heading">
+      <h1 class="title">📖 Чтение многозначных чисел</h1>
+      <p class="subtitle">Раздел «Нумерация. Многозначные числа»</p>
+    </div>
+
+    <section class="rule">
+      <h2>Правило</h2>
+      <p>Выбери, как правильно читается число.</p>
+      <p class="hint">Подсказка: раздели число на классы по три цифры справа налево. Сначала прочитай класс тысяч и добавь слово «тысяч», потом прочитай класс единиц.</p>
+    </section>
+
+    <section class="panel">
+      <div class="stats">
+        <span>Вопрос: <b id="question-num">1</b> / <b id="question-total">10</b></span>
+        <span>Очки: <b id="score">0</b></span>
+      </div>
+
+      <div class="task">
+        <p class="task-label">Как читается число?</p>
+        <div class="number-big" id="number">—</div>
+      </div>
+
+      <div class="options" id="options">
+        <!-- Варианты ответа добавляются скриптом -->
+      </div>
+
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+
+      <div class="controls">
+        <button class="btn" id="next-btn" type="button" disabled>Дальше →</button>
+        <button class="btn btn-secondary" id="restart-btn" type="button">Начать заново</button>
+      </div>
+    </section>
+
+    <section class="result hidden" id="result">
+      <h2>Игра окончена!</h2>
+      <p id="result-text"></p>
+      <button class="btn" id="play-again-btn" type="button">Играть ещё раз</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Нумерация. Многозначные числа · интерактивные игры</p>
+  </footer>
+
+  <!-- Общие функции (форматирование, чтение чисел) нужны игре до её запуска -->
+  <script src="js/common.js"></script>
+  <script src="js/chtenie.js"></script>
+</body>
+</html>
